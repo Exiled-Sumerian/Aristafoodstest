@@ -475,6 +475,122 @@
     background:rgba(196,154,40,0.06);
   }
 
+
+  /* ── RANGE SECTION HEADINGS ── */
+  .range-head{
+    position:relative;z-index:1;
+    max-width:1320px;margin:0 auto;
+    padding:4.5rem 2.5rem 0;
+    text-align:center;
+    scroll-margin-top:80px;
+  }
+  .range-eyebrow{
+    display:block;
+    font-size:0.65rem;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;
+    color:var(--gold-deep);margin-bottom:0.7rem;
+  }
+  .range-head h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2rem,4vw,2.9rem);font-weight:300;
+    color:var(--bark-mid);line-height:1.15;margin-bottom:0.7rem;
+  }
+  .range-head h2 em{font-style:italic;color:var(--gold-deep);}
+  .range-head p{
+    font-size:0.9rem;line-height:1.75;color:var(--muted);
+    max-width:560px;margin:0 auto;
+  }
+  .range-head + .filter-bar{padding-top:1.5rem;}
+
+  /* ── SNAP PACK GRID ── */
+  .grid-wrap.grid-snap{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1.5rem;
+    padding-top:2.5rem;
+  }
+  .grid-snap .card-img{height:280px;}
+  .card-eyebrow{
+    font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--gold-deep);line-height:1.5;margin-bottom:0.45rem;
+  }
+  .grid-snap .card-name{font-size:1.3rem;}
+  .grid-snap .card-body{padding:1.3rem 1.3rem 0.6rem;}
+  .grid-snap .card-footer{padding:1rem 1.3rem 1.3rem;}
+
+  /* ── KA PAI FEATURE ── */
+  .kapai{
+    position:relative;z-index:1;
+    max-width:1200px;margin:0 auto;
+    padding:4.5rem 2.5rem 7rem;
+    scroll-margin-top:70px;
+  }
+  .kapai-intro{
+    display:grid;grid-template-columns:5fr 7fr;gap:3.5rem;align-items:center;
+  }
+  .kapai-figure{
+    background:var(--white);
+    border:1px solid rgba(196,154,40,0.18);border-radius:3px;
+    padding:1.5rem;margin:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .kapai-figure img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;}
+  .kapai-copy .range-eyebrow{margin-bottom:0.8rem;}
+  .kapai-copy h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2.2rem,4.2vw,3.2rem);font-weight:300;
+    color:var(--bark-mid);line-height:1.1;margin-bottom:1.3rem;
+  }
+  .kapai-copy h2 em{font-style:italic;color:var(--gold-deep);}
+  .kapai-copy p{font-size:0.92rem;line-height:1.8;color:var(--muted);margin-bottom:1rem;}
+  .kapai-points{
+    list-style:none;display:flex;flex-wrap:wrap;gap:0.45rem;margin:1.4rem 0 1.8rem;
+  }
+  .kapai-points li{
+    font-size:0.64rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+    padding:0.32rem 0.8rem;border:1px solid rgba(196,154,40,0.3);
+    border-radius:20px;color:var(--bark-lt);background:var(--cream-dk);
+  }
+  .kapai-how{
+    display:grid;grid-template-columns:7fr 5fr;gap:0;
+    margin-top:4rem;
+    border:1px solid var(--border);border-radius:3px;overflow:hidden;
+    background:linear-gradient(135deg,#0E0800 0%,#1F1200 100%);
+  }
+  .kapai-steps-panel{padding:3.2rem 3rem;display:flex;flex-direction:column;justify-content:center;}
+  .kapai-steps-panel h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.8rem,3vw,2.4rem);font-weight:300;
+    color:var(--white);line-height:1.15;margin-bottom:0.6rem;
+  }
+  .kapai-steps-panel h3 em{font-style:italic;color:var(--gold-light);}
+  .kapai-steps-panel > p{font-size:0.88rem;line-height:1.75;color:rgba(255,255,255,0.6);margin-bottom:2rem;max-width:460px;}
+  .kapai-steps{
+    list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;
+  }
+  .kapai-steps li{
+    border:1px solid rgba(196,154,40,0.3);border-radius:3px;
+    background:rgba(255,255,255,0.04);
+    padding:1.2rem 0.6rem;text-align:center;
+  }
+  .step-num{
+    display:block;font-family:'Cormorant Garamond',serif;
+    font-size:1.9rem;font-weight:400;color:var(--gold);line-height:1;margin-bottom:0.45rem;
+  }
+  .step-word{
+    display:block;font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--gold-light);
+  }
+  .kapai-how figure{margin:0;position:relative;min-height:440px;}
+  .kapai-how figure img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;}
+
+  .nav-links a{white-space:nowrap;}
+  @media(max-width:1100px){
+    .nav-links{gap:1.4rem;position:static;transform:none;margin-left:auto;}
+    .nav-links a{letter-spacing:0.1em;}
+    .grid-wrap.grid-snap{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .kapai-how{grid-template-columns:1fr 1fr;}
+    .kapai-steps{grid-template-columns:repeat(2,1fr);}
+  }
+
   /* ── RESPONSIVE ── */
   @media(max-width:768px){
     nav{padding:0 1.5rem;}
@@ -500,6 +616,21 @@
     .hero-scroll{display:none;}
     .hero{padding-bottom:4rem;}
   }
+
+  @media(max-width:768px){
+    .range-head{padding:3.2rem 1.25rem 0;}
+    .grid-wrap.grid-snap{padding:1.8rem 1rem 4rem;}
+    .kapai{padding:3rem 1rem 5rem;}
+    .kapai-intro{grid-template-columns:1fr;gap:2rem;}
+    .kapai-figure img{max-height:460px;}
+    .kapai-how{grid-template-columns:1fr;margin-top:2.8rem;}
+    .kapai-steps-panel{padding:2.2rem 1.4rem;}
+    .kapai-how figure{min-height:0;}
+    .kapai-how figure img{position:static;height:auto;aspect-ratio:4/5;}
+  }
+  @media(max-width:600px){
+    .grid-wrap.grid-snap{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
@@ -511,6 +642,8 @@
   </a>
   <ul class="nav-links">
     <li><a href="#" class="active">Products</a></li>
+    <li><a href="#snap-packs">Snap Packs</a></li>
+    <li><a href="#ka-pai">Honey Water</a></li>
     <li><a href="distributor.html">Distributor Enquiry</a></li>
   </ul>
   <button class="nav-hamburger" id="navToggle" onclick="toggleMobileNav()" aria-label="Open menu" aria-expanded="false">
@@ -518,6 +651,8 @@
   </button>
   <div class="nav-mobile" id="mobileNav">
     <a href="#" class="active">Products</a>
+    <a href="#snap-packs">Snap Packs</a>
+    <a href="#ka-pai">Honey Water</a>
     <a href="distributor.html">Distributor Enquiry</a>
   </div>
 </nav>
@@ -551,6 +686,12 @@
   <div class="scale-segment lit"><div class="scale-dot"></div><span class="scale-text">33+</span></div>
 </div>
 
+<!-- JARS -->
+<div class="range-head" id="jars">
+  <span class="range-eyebrow">UMF™ Certified</span>
+  <h2>Mānuka Honey <em>Jars</em></h2>
+</div>
+
 <!-- FILTER -->
 <div class="filter-bar">
   <div class="filter-left">
@@ -567,6 +708,56 @@
 
 <!-- GRID -->
 <div class="grid-wrap" id="grid"></div>
+
+<!-- SNAP PACKS -->
+<section aria-labelledby="snapTitle">
+  <div class="range-head" id="snap-packs">
+    <span class="range-eyebrow">Single-Serve · UMF™ Certified</span>
+    <h2 id="snapTitle">Mānuka Honey <em>Snap Packs</em></h2>
+    <p>Four UMF™ grades in a convenient single-serve snap pack, from everyday natural sweetness to advanced, targeted wellness.</p>
+  </div>
+  <div class="grid-wrap grid-snap" id="snapGrid"></div>
+</section>
+
+<!-- KA PAI MANUKA HONEY WATER -->
+<section class="kapai" id="ka-pai" aria-labelledby="kapaiTitle">
+  <div class="kapai-intro">
+    <figure class="kapai-figure">
+      <img src="kapai-studio.jpg" width="900" height="1200" loading="lazy"
+           alt="Ka Pai Mānuka Honey Water bottle with its clear patented cap, which keeps the honey separate from the water until you drink">
+    </figure>
+    <div class="kapai-copy">
+      <span class="range-eyebrow">Freshness You Unleash — Patented Innovation</span>
+      <h2 id="kapaiTitle">Ka Pai <em>Mānuka Honey Water</em></h2>
+      <p>Ka Pai Mānuka Honey Water is a new way to enjoy Mānuka honey freshly combined with New Zealand water. Honey naturally contains enzymes, antioxidants and unique bioactive compounds, but when honey is diluted in water and stored for extended periods, its natural characteristics and delicate flavour can gradually change.</p>
+      <p>Ka Pai solves this with an innovative patented cap that keeps the Mānuka Multifloral Honey separate from the water until you are ready to drink, protecting the concentrated honey from water, light and oxygen. Simply Snap, Twist, Shake &amp; Enjoy to freshly combine the honey and water at the moment of consumption. No preservatives, no refined sugar — just freshly unleashed Mānuka honey water.</p>
+      <ul class="kapai-points" aria-label="Key features">
+        <li>Patented cap</li>
+        <li>Protected from water, light &amp; oxygen</li>
+        <li>No preservatives</li>
+        <li>No refined sugar</li>
+      </ul>
+      <a class="where-btn" href="mailto:info@aristafoods.co.nz?subject=Product Enquiry — Ka%20Pai%20M%C4%81nuka%20Honey%20Water">Enquire →</a>
+    </div>
+  </div>
+
+  <div class="kapai-how">
+    <div class="kapai-steps-panel">
+      <h3>Snap, Twist, Shake <em>&amp; Enjoy</em></h3>
+      <p>The patented cap keeps the honey separate from the water until you are ready to drink. Four simple steps freshly combine them at the moment of consumption.</p>
+      <ol class="kapai-steps">
+        <li><span class="step-num" aria-hidden="true">1</span><span class="step-word">Snap</span></li>
+        <li><span class="step-num" aria-hidden="true">2</span><span class="step-word">Twist</span></li>
+        <li><span class="step-num" aria-hidden="true">3</span><span class="step-word">Shake</span></li>
+        <li><span class="step-num" aria-hidden="true">4</span><span class="step-word">Enjoy</span></li>
+      </ol>
+    </div>
+    <figure>
+      <img src="kapai-lifestyle.jpg" width="1024" height="1536" loading="lazy"
+           alt="A hand holding a bottle of Ka Pai Mānuka Honey Water on the deck of a ship at sea">
+    </figure>
+  </div>
+</section>
 
 <!-- WHERE TO BUY -->
 <div class="where-strip">
@@ -622,6 +813,10 @@ const IMGS = {
   umf25_250g: "25.png",
   umf30_250g: "30.jpeg",
   umf33_250g: "33.jpeg",
+  snap5:  "snap-5.jpg",
+  snap10: "snap-10.jpg",
+  snap15: "snap-15.jpg",
+  snap20: "snap-20.jpg",
 };
 
 const products = [
@@ -720,7 +915,64 @@ function filter(cat, btn) {
   renderCards(list);
 }
 
+const snapPacks = [
+  {
+    id:'snap5', umf:'5+',
+    name:'Arista UMF™ 5+ Mānuka Honey Snap Pack', size:'10 × 5g net',
+    positioning:'Natural Sweetener & Everyday Energy',
+    mgo:'MGO 83+ mg/kg', mgoPct:9,
+    desc:'A pure New Zealand UMF™ certified Mānuka honey that makes a naturally delicious alternative to refined sweeteners. UMF™ 5+ provides MGO 83+ and is an easy everyday choice for natural energy, nourishment and general wellbeing. Its mild, enjoyable Mānuka character makes it versatile for enjoying straight from the snap pack, adding to food or drinks, or taking with you when you need a convenient natural source of sweetness and energy.',
+  },
+  {
+    id:'snap10', umf:'10+',
+    name:'Arista UMF™ 10+ Mānuka Honey Snap Pack', size:'10 × 5g net',
+    positioning:'Daily Wellness & Immune Support',
+    mgo:'MGO 261+ mg/kg', mgoPct:22,
+    desc:'With MGO 261+, UMF™ 10+ offers a higher level of naturally occurring Mānuka activity for those looking to make Mānuka honey part of their daily wellness routine. It is a popular choice for everyday immune and digestive support, including soothing the throat and supporting healthy gut function. Conveniently packed in a single-serve snap pack, it makes daily Mānuka wellness simple at home, at work or while travelling.',
+  },
+  {
+    id:'snap15', umf:'15+',
+    name:'Arista UMF™ 15+ Mānuka Honey Snap Pack', size:'10 × 5g net',
+    positioning:'High-Activity Gut & Wellness Support',
+    mgo:'MGO 514+ mg/kg', mgoPct:40,
+    desc:'UMF™ 15+ delivers MGO 514+ and represents a high-activity level of genuine New Zealand Mānuka honey. It is chosen by those seeking more concentrated Mānuka activity as part of a targeted wellness routine, particularly for digestive and gut wellbeing. With its rich natural character and convenient single-serve format, UMF™ 15+ is an easy way to incorporate premium Mānuka honey into your daily wellness ritual, wherever you are.',
+  },
+  {
+    id:'snap20', umf:'20+',
+    name:'Arista UMF™ 20+ Mānuka Honey Snap Pack', size:'10 × 5g net',
+    positioning:'Advanced Wellness & Targeted Support',
+    mgo:'MGO 826+ mg/kg', mgoPct:60,
+    desc:'UMF™ 20+ is an advanced-level Mānuka honey with MGO 826+, offering a highly concentrated level of naturally occurring Mānuka activity. It is suited to people seeking a premium Mānuka honey for more targeted wellness needs, particularly digestive and stomach wellbeing. Presented in a convenient single-serve snap pack, UMF™ 20+ provides an easy way to incorporate high-activity Mānuka honey into a more focused wellness routine.',
+  },
+];
+
+function renderSnapPacks() {
+  document.getElementById('snapGrid').innerHTML = snapPacks.map((p,i) => `
+    <article class="card" style="animation-delay:${i*0.08}s">
+      <div class="card-img">
+        <img src="${IMGS[p.id]}" alt="Arista UMF™ ${p.umf} Mānuka Honey Snap Pack box" width="600" height="600" loading="lazy">
+        <div class="badge-umf">UMF™ ${p.umf}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-eyebrow">${p.positioning}</div>
+        <h3 class="card-name">${p.name}</h3>
+        <div class="card-meta">${p.size} · New Zealand Origin · UMF™ Certified</div>
+        <div class="mgo-strip">
+          <span class="mgo-lbl">MGO</span>
+          <div class="mgo-track"><div class="mgo-fill" style="width:${p.mgoPct}%"></div></div>
+          <span class="mgo-val">${p.mgo}</span>
+        </div>
+        <p class="card-desc">${p.desc}</p>
+      </div>
+      <div class="card-footer">
+        <a class="where-btn" href="mailto:info@aristafoods.co.nz?subject=Product Enquiry — ${encodeURIComponent(p.name)}">Enquire →</a>
+      </div>
+    </article>
+  `).join('');
+}
+
 renderCards(products);
+renderSnapPacks();
 
 // Close menu on scroll
 window.addEventListener("scroll", () => {
@@ -745,6 +997,7 @@ document.getElementById('mobileNav').querySelectorAll('a').forEach(a => {
   a.addEventListener('click', () => {
     document.getElementById('mobileNav').classList.remove('open');
     document.getElementById('navToggle').classList.remove('open');
+    document.getElementById('navToggle').setAttribute('aria-expanded','false');
   });
 });
 </script>
