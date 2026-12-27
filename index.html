@@ -550,7 +550,7 @@
     border-radius:20px;color:var(--bark-lt);background:var(--cream-dk);
   }
   .kapai-how{
-    display:grid;grid-template-columns:7fr 5fr;gap:0;
+    display:grid;grid-template-columns:6fr 4fr 4fr;gap:0;
     margin-top:4rem;
     border:1px solid var(--border);border-radius:3px;overflow:hidden;
     background:linear-gradient(135deg,#0E0800 0%,#1F1200 100%);
@@ -564,7 +564,7 @@
   .kapai-steps-panel h3 em{font-style:italic;color:var(--gold-light);}
   .kapai-steps-panel > p{font-size:0.88rem;line-height:1.75;color:rgba(255,255,255,0.6);margin-bottom:2rem;max-width:460px;}
   .kapai-steps{
-    list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;
+    list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0.8rem;
   }
   .kapai-steps li{
     border:1px solid rgba(196,154,40,0.3);border-radius:3px;
@@ -581,6 +581,19 @@
   }
   .kapai-how figure{margin:0;position:relative;min-height:440px;}
   .kapai-how figure img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;}
+  .kapai-how .kapai-video{aspect-ratio:9/16;min-height:0;background:#0E0800;}
+  .kapai-video video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;}
+  .kapai-video-btn{
+    position:absolute;right:0.9rem;bottom:0.9rem;z-index:1;
+    width:46px;height:46px;border-radius:50%;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--gold-light);background:rgba(14,8,0,0.72);color:var(--gold-light);
+  }
+  .kapai-video-btn[hidden]{display:none;}
+  .kapai-video-btn:focus-visible{outline:2px solid var(--white);outline-offset:2px;}
+  .kapai-video-btn svg{width:18px;height:18px;fill:currentColor;}
+  .kapai-video-btn .i-pause,.kapai-video-btn.playing .i-play{display:none;}
+  .kapai-video-btn.playing .i-pause{display:block;}
 
   .nav-links a{white-space:nowrap;}
   @media(max-width:1100px){
@@ -588,7 +601,8 @@
     .nav-links a{letter-spacing:0.1em;}
     .grid-wrap.grid-snap{grid-template-columns:repeat(2,minmax(0,1fr));}
     .kapai-how{grid-template-columns:1fr 1fr;}
-    .kapai-steps{grid-template-columns:repeat(2,1fr);}
+    .kapai-steps-panel{grid-column:1/-1;}
+    .kapai-steps{grid-template-columns:repeat(4,1fr);}
   }
 
   /* ── RESPONSIVE ── */
@@ -625,6 +639,7 @@
     .kapai-figure img{max-height:460px;}
     .kapai-how{grid-template-columns:1fr;margin-top:2.8rem;}
     .kapai-steps-panel{padding:2.2rem 1.4rem;}
+    .kapai-steps{grid-template-columns:repeat(2,1fr);}
     .kapai-how figure{min-height:0;}
     .kapai-how figure img{position:static;height:auto;aspect-ratio:4/5;}
   }
@@ -752,6 +767,17 @@
         <li><span class="step-num" aria-hidden="true">4</span><span class="step-word">Enjoy</span></li>
       </ol>
     </div>
+    <figure class="kapai-video">
+      <video id="kapaiVideo" controls muted loop playsinline preload="none"
+             width="720" height="1280" poster="kapai-video-poster.jpg"
+             aria-label="Silent video by the sea: honey is released from the cap into the bottle of water, mixed, then poured into a cup">
+        <source src="kapai-honey-water.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="kapai-video-btn" id="kapaiVideoBtn" aria-label="Play video" hidden>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+    </figure>
     <figure>
       <img src="kapai-lifestyle.jpg" width="1024" height="1536" loading="lazy"
            alt="A hand holding a bottle of Ka Pai Mānuka Honey Water on the deck of a ship at sea">
@@ -1000,6 +1026,37 @@ document.getElementById('mobileNav').querySelectorAll('a').forEach(a => {
     document.getElementById('navToggle').setAttribute('aria-expanded','false');
   });
 });
+
+// Honey water video: plays when scrolled into view, stops when out of view
+(function () {
+  const video = document.getElementById('kapaiVideo');
+  const btn = document.getElementById('kapaiVideoBtn');
+  if (!video || !btn) return;
+  video.controls = false;
+  video.muted = true;
+  btn.hidden = false;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  let stoppedByUser = !!saveData || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = () => { const p = video.play(); if (p) p.catch(() => {}); };
+  const sync = () => {
+    btn.classList.toggle('playing', !video.paused);
+    btn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+  };
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  const toggle = () => {
+    if (video.paused) { stoppedByUser = false; play(); }
+    else { stoppedByUser = true; video.pause(); }
+  };
+  btn.addEventListener('click', toggle);
+  video.addEventListener('click', toggle);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) video.pause();
+      else if (!stoppedByUser) play();
+    }, { threshold: 0.35 }).observe(video);
+  }
+})();
 </script>
 </body>
 </html>
